@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GarServoPet — Motion studio</title>
+    <script type="importmap">
+      { "imports": { "/gar-tools/web-simulator/components/": "./gar-components/" } }
+    </script>
+    <script type="module" src="./studio.js"></script>
+    <link rel="stylesheet" href="./panel.css">
+    <link rel="stylesheet" href="./studio.css">
+  </head>
+  <body>
+    <main>
+      <header class="studio-header">
+        <a class="brand" href="./"><span class="brand-mark">G<span>·</span></span><span>GarServoPet<small>MOTION STUDIO</small></span></a>
+        <div class="mode-switch" role="group" aria-label="表示モード"><button id="demo-mode" aria-pressed="true">ブラウザデモ</button><button id="live-mode" aria-pressed="false">GARライブ</button></div>
+        <span id="connection" class="connection" role="status">● LOCAL DEMO</span>
+      </header>
+      <section class="intro"><div><p class="eyebrow">FOUR SERVOS. ONE LITTLE COMPANION.</p><h1>動きを、つくろう<span>。</span></h1></div><p id="mode-description">スライダーで4つのサーボの動きを試せます。<br>この画面の操作は実機へ送信されません。</p></section>
+      <div class="workspace">
+        <section class="stage" aria-labelledby="stage-title">
+          <header class="stage-heading"><div><span class="eyebrow">ACTUATOR VIEW</span><h2 id="stage-title">Servo playground</h2></div><span class="chip-label">SG90 × 4</span></header>
+          <div class="scene" aria-label="4サーボの接続配置と角度プレビュー">
+            <div class="scene-grid" aria-hidden="true"></div><span class="scene-direction">FRONT ↑</span><div class="connection-lines" aria-hidden="true"></div>
+            <div class="scene-core" aria-hidden="true"><span>GAR</span><small>4 CHANNELS</small><i></i></div>
+            <div class="servo-position"><span class="position-label">01 <b>FRONT LEFT</b></span><gar-sg90 id="sg90-1" controller-id="pca9685-1" channel="0" appearance="compact"></gar-sg90></div>
+            <div class="servo-position"><span class="position-label">02 <b>FRONT RIGHT</b></span><gar-sg90 id="sg90-2" controller-id="pca9685-1" channel="1" appearance="compact"></gar-sg90></div>
+            <div class="servo-position"><span class="position-label">03 <b>REAR LEFT</b></span><gar-sg90 id="sg90-3" controller-id="pca9685-1" channel="2" appearance="compact"></gar-sg90></div>
+            <div class="servo-position"><span class="position-label">04 <b>REAR RIGHT</b></span><gar-sg90 id="sg90-4" controller-id="pca9685-1" channel="3" appearance="compact"></gar-sg90></div>
+          </div>
+          <div class="hardware-parts"><gar-pca9685 id="pca9685-1" device="GAR bridge" address="0x40" appearance="channels"></gar-pca9685></div>
+          <footer class="stage-footer"><span>● PWMからの角度プレビュー</span><span>接触・重力の物理計算は含みません</span></footer>
+        </section>
+        <aside class="controls" aria-labelledby="control-title">
+          <div class="control-heading"><span class="eyebrow">MOTION CONTROL</span><h2 id="control-title">動きを調整</h2><p id="action-status" role="status">ニュートラル · 90°</p></div>
+          <fieldset id="demo-controls"><legend class="sr-only">デモ操作</legend>
+            <div class="preset-grid"><button data-motion="neutral"><span>◎</span>ニュートラル</button><button data-motion="diagonal"><span>⤢</span>対角ペア</button><button data-motion="wave"><span>∿</span>ウェーブ</button><button data-motion="stop" class="stop"><span>■</span>デモ停止</button></div>
+            <div class="section-label"><span>INDIVIDUAL SERVOS</span><span>0 — 180°</span></div><div id="sliders"></div>
+            <label class="speed-label" for="speed">再生速度 <output id="speed-value">1.0×</output></label><input id="speed" type="range" min="0.25" max="2" step="0.25" value="1">
+          </fieldset>
+          <p class="control-note" id="control-note">デモの角度範囲は表示用です。実機の校正値ではありません。</p>
+          <div class="session"><span>SEQUENCE</span><strong id="sequence-time">00:00</strong><span>最大20秒で自動停止</span></div>
+        </aside>
+      </div>
+      <section class="gamepad-section" aria-label="ゲームパッド操作">
+        <gar-gamepad id="gamepad" button-a-label="中立" button-b-label="停止" button-x-label="対角ペア" button-y-label="ウェーブ"></gar-gamepad>
+        <p class="control-note">スティックの上下で対角ペアを、左右で左右差を動かします。離すとデモ停止。A：中立 / B：停止 / X：対角ペア / Y：ウェーブ。ゲームパッド操作もブラウザデモ専用です。</p>
+      </section>
+      <section class="telemetry" aria-label="PWMテレメトリー">
+        <div class="metric"><span>ACTIVE CHANNELS</span><strong id="active-count">4 / 16</strong></div>
+        <div class="metric"><span>PWM FREQUENCY</span><strong id="frequency">50.0 Hz</strong></div>
+        <div class="metric"><span>SIGNAL SOURCE</span><strong id="source">LOCAL DEMO</strong></div>
+        <div class="signal"><div><span>PWM SIGNAL · CH0</span><output id="pulse-width">1500 µs</output></div><svg viewBox="0 0 500 48" role="img" aria-label="CH0 PWM波形、50Hz時は1周期20ミリ秒"><path id="waveform" d="M0 40H500"/></svg></div>
+      </section>
+      <footer class="page-footer"><span>GAR / SERVO PET LAB</span><span>4サーボの可視化 · デモ / 読み取り専用ライブ</span></footer>
+      <noscript>このシミュレーションにはJavaScriptが必要です。</noscript>
+    </main>
+  </body>
+</html>
